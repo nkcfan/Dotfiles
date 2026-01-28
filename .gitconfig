@@ -23,7 +23,7 @@
 [color]
     ui = true
     diff = auto
-    status = auto
+    status = always
     branch = auto
     interactive = true
 [help]
