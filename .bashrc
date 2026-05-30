@@ -165,3 +165,7 @@ export NVM_DIR="$HOME/.nvm"
 
 # Start using zoxide
 eval "$($HOME/.cargo/bin/zoxide init bash)"
+
+# OpenClaw Completion
+export OCCOMP="$HOME/.openclaw/completions/openclaw.bash"
+[ -s "$OCCOMP" ] && source "$OCCOMP"
