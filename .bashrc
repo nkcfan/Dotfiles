@@ -30,27 +30,7 @@ shopt -s checkwinsize
 # make less more friendly for non-text input files, see lesspipe(1)
 #[ -x /usr/bin/lesspipe ] && eval "$(SHELL=/bin/sh lesspipe)"
 
-# set variable identifying the chroot you work in (used in the prompt below)
-if [ -z "${debian_chroot:-}" ] && [ -r /etc/debian_chroot ]; then
-    debian_chroot=$(cat /etc/debian_chroot)
-fi
-
-# set a fancy prompt (non-color, unless we know we "want" color)
-case "$TERM" in
-    *-*color) color_prompt=yes;;
-esac
-
-# Enable a colored prompt when the terminal has the capability.
-auto_color_prompt=yes
-
-if [ -n "$auto_color_prompt" ]; then
-    if [ -x /usr/bin/tput ] && tput setaf 1 >&/dev/null; then
-        # (ISO/IEC-6429). (Lack of such support is extremely rare, and such
-        color_prompt=yes
-    else
-        color_prompt=
-    fi
-fi
+. "$HOME/.shellrc"
 
 BLACK="\[\e[0;30m\]"
 RED="\[\e[0;31m\]"
@@ -144,21 +124,12 @@ if ! shopt -oq posix; then
   fi
 fi
 
-# Setting the default source for fzf
-export FZF_DEFAULT_COMMAND=$HOME/bin/ripgrep_git.sh
-# To apply the command to CTRL-T as well
-export FZF_CTRL_T_COMMAND="$FZF_DEFAULT_COMMAND"
-# Ctrl-R to popup command history
-export FZF_CTRL_R_OPTS="--reverse"
-export FZF_TMUX_OPTS="-p"
 [ -f ~/.fzf.bash ] && source ~/.fzf.bash
 # Key mappings for fzf
 # ref: https://github.com/junegunn/fzf/issues/546#issuecomment-213891483
 bind '"\C-t": transpose-chars'
 bind -x '"\C-p": fzf-file-widget'
 
-export NVM_DIR="$HOME/.nvm"
-[ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"  # This loads nvm
 [ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"  # This loads nvm bash_completion
 
 # Start using zoxide
