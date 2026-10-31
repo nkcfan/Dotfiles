@@ -25,12 +25,6 @@ prompt() {
         rstat="$rstat${RED}⇣$behind_num"
     fi
 
-    if [[ $TERM =~ "256color" ]]; then
-        host_color="%F{$((16 + $(hostname | cksum | cut -c1-3) % 256))}";
-    else
-        host_color="\[\e[1;$((31 + $(hostname | cksum | cut -c1-3) % 6))m\]";
-    fi
-
     # Set tmux window title as git repo name or dir name
     base=$(basename `git config --get remote.origin.url || pwd`)
     title=$(perl -pe 's/^((\w{1,2}).*([\-_]))?(\w+)(\.git)?$/\2\3\4/g;' <<< "$base")
@@ -42,6 +36,11 @@ prompt() {
 }
 
 if [ "$color_prompt" = yes ]; then
+    if [[ $TERM =~ "256color" ]]; then
+        host_color="%F{$((16 + $(hostname | cksum | cut -c1-3) % 256))}";
+    else
+        host_color="\[\e[1;$((31 + $(hostname | cksum | cut -c1-3) % 6))m\]";
+    fi
     export PROMPT_COMMAND=prompt
     precmd_functions+=prompt
 else
