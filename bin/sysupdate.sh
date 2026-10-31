@@ -8,10 +8,6 @@ pip3 install ruff
 npm install -g neovim
 npm install -g prettier
 
-# cabal
-cabal update
-cabal install alex
-
 # pip
 pip2 install pip-review
 python2 -m pip_review --interactive

@@ -27,18 +27,16 @@ esac
 
 # ref: https://unix.stackexchange.com/a/217629/161486
 pathmunge() {
-    if [ -d "$1" ]; then
-        if ! echo "$PATH" | grep -Eq "(^|:)$1($|:)" ; then
-            if [ "$2" = "after" ] ; then
-                PATH="$PATH:$1"
-            else
-                PATH="$1:$PATH"
-            fi
+    if ! echo "$PATH" | grep -Eq "(^|:)$1($|:)" ; then
+        if [ "$2" = "after" ] ; then
+            PATH="$PATH:$1"
+        else
+            PATH="$1:$PATH"
         fi
     fi
 }
 
-# set PATH so it includes user's private bin if it exists
+# set PATH so it includes user's private bin
 pathmunge "$HOME/.local/bin"
 pathmunge "$HOME/.local/share/bob/nvim-bin"
 pathmunge "$HOME/.rbenv/bin"
@@ -47,6 +45,7 @@ pathmunge "$HOME/.cargo/env"
 pathmunge "$HOME/.yarn/bin"
 pathmunge "$HOME/.config/yarn/global/node_modules/.bin"
 pathmunge "$HOME/.cabal/bin"
+pathmunge "$HOME/.ghcup/bin"
 pathmunge "$HOME/go/bin"
 pathmunge "$HOME/bin"
 pathmunge "$HOME/Library/Python/2.7/bin"

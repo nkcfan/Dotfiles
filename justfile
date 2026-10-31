@@ -49,6 +49,32 @@ npm_install PACKAGE: npm
     npm install -g {{PACKAGE}}
 diff: (npm_install "diff-so-fancy")
 
+ghcup:
+    #!/bin/bash
+    set -e -o pipefail
+    if command -v ghcup; then exit 0; fi
+    if [ ! -x "$HOME/.ghcup/bin/ghcup" ]; then
+        curl --proto '=https' --tlsv1.2 -sSf https://get-ghcup.haskell.org | BOOTSTRAP_HASKELL_NONINTERACTIVE=1 BOOTSTRAP_HASKELL_MINIMAL=1 sh
+    fi
+ghc: ghcup
+    #!/bin/bash
+    set -e
+    if ! command -v ghc; then
+        ghcup install ghc recommended
+        ghcup set ghc recommended
+    fi
+cabal: ghc
+    #!/bin/bash
+    set -e
+    if ! command -v cabal; then
+        ghcup install cabal recommended
+        ghcup set cabal recommended
+    fi
+cabal_update: cabal
+    cabal update
+alex: cabal_update
+    cabal install alex
+
 tpm: tmux
     git clone https://github.com/tmux-plugins/tpm ~/.tmux/plugins/tpm
 
