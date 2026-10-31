@@ -31,8 +31,8 @@ node: nvm
     if nvm install --lts node {{ if `command -v node || true` != "" { "--reinstall-packages-from=node" } else { "" } }}; then
         nvm alias default node
         echo 'Please `nvm uinstall` old versions!'
-        if [ -d "~/.config/coc/extensions" ]; then
-            pushd ~/.config/coc/extensions
+        if [ -d "$HOME/.config/coc/extensions" ]; then
+            pushd "$HOME/.config/coc/extensions"
             npm rebuild
             popd
         fi
