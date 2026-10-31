@@ -20,7 +20,7 @@ curl: (apt_try_install "curl")
 tmux: (apt_try_install "tmux" "tmux" "ncurses-term")
 augtool: (apt_try_install "augtool" "augeas-tools")
 
-NVM_DIR := "$HOME/.nvm"
+export NVM_DIR := env("HOME") + "/.nvm"
 nvm: curl
     ## TODO: remove hardcoded stable version string
     curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.40.1/install.sh | bash
