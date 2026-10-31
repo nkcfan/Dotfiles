@@ -16,14 +16,6 @@ if [ -n "$BASH_VERSION" ]; then
     fi
 fi
 
-# if running zsh
-if [ -n "$ZSH_NAME" ]; then
-    # include .bashrc if it exists
-    if [ -f "$HOME/.zshrc" ]; then
-        . "$HOME/.zshrc"
-    fi
-fi
-
 # Only interactive shells should start an agent or prompt for an identity.
 case $- in
     *i*)
@@ -111,4 +103,3 @@ else # Windows
     # Enable syslink
     export MSYS=winsymlinks:nativestrict
 fi
-
