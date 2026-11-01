@@ -18,6 +18,42 @@ if [ -n "$auto_color_prompt" ]; then
     fi
 fi
 
+# Mark color escapes as nonprinting using each shell's prompt syntax.
+if [ -n "${ZSH_VERSION:-}" ]; then
+    color_start=$'%{\e['
+    color_end='m%}'
+else
+    color_start='\[\e['
+    color_end='m\]'
+fi
+
+BLACK="${color_start}0;30${color_end}"
+RED="${color_start}0;31${color_end}"
+GREEN="${color_start}0;32${color_end}"
+YELLOW="${color_start}0;33${color_end}"
+BLUE="${color_start}0;34${color_end}"
+PURPLE="${color_start}0;35${color_end}"
+CYAN="${color_start}0;36${color_end}"
+GRAY="${color_start}0;37${color_end}"
+DARK="${color_start}1;30${color_end}"
+LRED="${color_start}1;31${color_end}"
+LGREEN="${color_start}1;32${color_end}"
+LYELLOW="${color_start}1;33${color_end}"
+LBLUE="${color_start}1;34${color_end}"
+LPURPLE="${color_start}1;35${color_end}"
+LCYAN="${color_start}1;36${color_end}"
+WHITE="${color_start}1;37${color_end}"
+COLOREND="${color_start}00${color_end}"
+
+if [ "$color_prompt" = yes ]; then
+    host_hash=$(hostname | cksum | cut -c1-3)
+    case "$TERM" in
+        *256color*) host_color="${color_start}38;5;$((16 + host_hash % 256))${color_end}";;
+        *) host_color="${color_start}1;$((31 + host_hash % 6))${color_end}";;
+    esac
+fi
+unset color_start color_end host_hash
+
 # Setting the default source for fzf
 export FZF_DEFAULT_COMMAND="$HOME/bin/ripgrep_git.sh"
 # To apply the command to CTRL-T as well

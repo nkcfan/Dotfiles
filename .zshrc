@@ -1,23 +1,5 @@
 . "$HOME/.shellrc"
 
-BLACK=$'\e[0;30m'
-RED=$'\e[0;31m'
-GREEN=$'\e[0;32m'
-YELLOW=$'\e[0;33m'
-BLUE=$'\e[0;34m'
-PURPLE=$'\e[0;35m'
-CYAN=$'\e[0;36m'
-GRAY=$'\e[0;37m'
-DARK=$'\e[1;30m'
-LRED=$'\e[1;31m'
-LGREEN=$'\e[1;32m'
-LYELLOW=$'\e[1;33m'
-LBLUE=$'\e[1;34m'
-LPURPLE=$'\e[1;35m'
-LCYAN=$'\e[1;36m'
-WHITE=$'\e[1;37m'
-COLOREND="%F{reset_color}"
-
 # Responsive Prompt
 prompt() {
     if [[ $? -eq 0 ]]; then
