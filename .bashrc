@@ -108,8 +108,15 @@ fi
 [ -f ~/.fzf.bash ] && source ~/.fzf.bash
 # Key mappings for fzf
 # ref: https://github.com/junegunn/fzf/issues/546#issuecomment-213891483
+if (( BASH_VERSINFO[0] < 4 )); then
+    unset READLINE_LINE READLINE_POINT
+    # Reuse fzf's legacy macro with Delete, since Ctrl+H deletes words in .inputrc.
+    bind -m emacs-standard "$(bind -m emacs-standard -s |
+        sed -n '/^"\\C-t": / { s/\\C-t/\\C-p/; s/\\C-h/\\C-?/g; p; }')"
+else
+    bind -x '"\C-p": fzf-file-widget'
+fi
 bind '"\C-t": transpose-chars'
-bind -x '"\C-p": fzf-file-widget'
 
 [ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"  # This loads nvm bash_completion
 
