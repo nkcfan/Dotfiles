@@ -26,8 +26,6 @@
     status = auto
     branch = auto
     interactive = true
-[credential]
-    helper = /usr/local/bin/git-credential-manager
 [help]
     format = man
 [pack]
