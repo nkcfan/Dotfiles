@@ -24,10 +24,14 @@ if [ -n "$ZSH_NAME" ]; then
     fi
 fi
 
-# If ssh-agent does not represent any identities, start ssh-agent and add identity
-if ! ssh-add -l; then
-    . "$HOME/bin/ssh-agent.sh"
-fi
+# Only interactive shells should start an agent or prompt for an identity.
+case $- in
+    *i*)
+        if ! ssh-add -l > /dev/null 2>&1; then
+            . "$HOME/bin/ssh-agent.sh"
+        fi
+        ;;
+esac
 
 # ref: https://unix.stackexchange.com/a/217629/161486
 pathmunge() {
