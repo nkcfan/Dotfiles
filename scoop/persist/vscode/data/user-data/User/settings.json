@@ -65,6 +65,10 @@
     "terminal.integrated.fontLigatures.enabled": false,
     "todo-tree.ripgrep.ripgrep": "~/.cargo/bin/rg",
     "chat.editor.fontFamily": "'0xProto Nerd Font Mono', monospace",
+    "chat.permissions.default": "autopilot",
+    "chat.defaultConfiguration": {
+        "approvals": "assisted"
+    },
     "terminal.integrated.gpuAcceleration": "off",
     "sessions.list.groupExternalSessions": false,
     "chat.agentSessions.showExternal": "last30Days",
