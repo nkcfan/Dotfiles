@@ -1,6 +1,6 @@
 {
     "foam.openDailyNote.directory": "daily",
-    "editor.fontFamily": "'0xProto Nerd Font Mono', 'Courier New', monospace",
+    "editor.fontFamily": "'0xProto Nerd Font Mono', monospace",
     "window.title": "${rootName}${separator}${activeEditorShort}",
     "git.openRepositoryInParentFolders": "never",
     "vscode-neovim.useWSL": true,
@@ -34,12 +34,14 @@
     "github.copilot.chat.agent.thinkingTool": true,
     "github.copilot.nextEditSuggestions.enabled": true,
     "diffEditor.ignoreTrimWhitespace": false,
-    "diffEditor.renderSideBySide": false,
+    "diffEditor.renderSideBySide": true,
     "claudeCode.selectedModel": "default",
     "telemetry.telemetryLevel": "off",
-    "claudeCode.preferredLocation": "panel",
+    "claudeCode.preferredLocation": "sidebar",
     "python.analysis.typeCheckingMode": "basic",
     "workbench.editorAssociations": {
+        "*.html": "workbench.editor.browser",
+        "*.md": "vscode.markdown.editor",
         "*.copilotmd": "vscode.markdown.preview.editor",
         "*.diff": "default"
     },
@@ -47,5 +49,30 @@
     "tabnine.experimentalAutoImports": true,
     "chat.tools.terminal.autoApprove": {
         "git add": true
-    }
+    },
+    "diffEditor.experimental.showMoves": true,
+    "claudeCode.environmentVariables": [],
+    "extensions.ignoreRecommendations": true,
+    "workbench.colorTheme": "Light 2026",
+    "editor.minimap.enabled": false,
+    "chat.fontSize": 15,
+    "chat.fontFamily": "Bitter, Segoe UI, sans-serif",
+    "terminal.integrated.fontFamily": "'0xProto Nerd Font Mono'",
+    "terminal.integrated.fontSize": 14,
+    "terminal.integrated.fontWeight": "normal",
+    "terminal.integrated.lineHeight": 1,
+    "terminal.integrated.letterSpacing": 0,
+    "terminal.integrated.fontLigatures.enabled": false,
+    "todo-tree.ripgrep.ripgrep": "~/.cargo/bin/rg",
+    "chat.editor.fontFamily": "'0xProto Nerd Font Mono', monospace",
+    "terminal.integrated.gpuAcceleration": "off",
+    "sessions.list.groupExternalSessions": false,
+    "chat.agentSessions.showExternal": "last30Days",
+    "workbench.externalUriOpeners": {
+        "*": "default"
+    },
+    // Group and collapse tool calls so they don't clutter the transcript
+    "chat.agent.thinking.collapsedTools": "always",
+    "chat.agent.thinkingStyle": "collapsed",
+    "github.copilot.chat.responsesApi.promptCacheBreakpoint.enabled": false
 }
