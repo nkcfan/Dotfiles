@@ -60,9 +60,9 @@ prompt() {
     # Set tmux window title as git repo name or dir name
     base=$(basename `git config --get remote.origin.url || pwd`)
     title=$(perl -pe 's/^((\w{1,2}).*([\-_]))?(\w+)(\.git)?$/\2\3\4/g;' <<< "$base")
-    printf "\ek$title\e\\"
-    ## Clear from cursor to beginning of the line
-    echo -ne "\e[1K\r"
+    if [[ -n "$TMUX" ]]; then
+        printf '\ek%s\e\\' "$title"
+    fi
 
     PS1="${CYAN}${debian_chroot:+($debian_chroot)}${YELLOW}${venv_name}${host_color}\h${exit_symbol}${YELLOW}\w ${CYAN}${branch_name}${rstat}${exit_status}${COLOREND} "
 }
