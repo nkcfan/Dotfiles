@@ -18,14 +18,17 @@ When writing inline code review comments, write like a peer reviewer, not like d
 - Long parenthetical clauses; semicolons stitching two ideas
 - Formal vocab: "transitively", "warrant", "moreover", "additionally"
 - Closing flourishes ("Recommend approve", "Bottom line", "Net positive")
+- Opening shorthand such as "re" (for "regarding") or other jargon abbreviations. Write plain words ("on", "about") or start with the point itself.
+- "wdyt?" and similar chat abbreviations as a closing tag. End a genuine question with a plain "?" instead.
 
 ## Patterns to use
 - Fragments and questions, not full sentences with subject+verb
 - "nit:" prefix for cosmetic stuff
-- "wdyt?" / "?" endings for genuine questions, not rhetorical leads
+- Plain "?" endings for genuine questions, not rhetorical leads
 - Mixed shapes across a batch: some one-liner, some a question, some imperative, some "feel free to ignore"
 - Imperative voice without "please" — "add `override`", "drop this include"
 - Vary length wildly: 4-word comment next to 30-word comment is normal
+- Inline comments: one point, at most two short sentences. No stacked clauses, no chained "and"/"so" reasoning, no quoting a tool's help text. Put the question first, the reason after.
 
 ## Example transforms
 Before: "Please mark this method `override` so the compiler can check that it still matches the base-class signature."
@@ -47,8 +50,17 @@ After: "why catch only `runtime_error` here? other handlers don't — needed?"
 - Lead with a clear recommendation: APPROVE, REQUEST CHANGES, or NEEDS VALIDATION, plus a one-sentence reason.
 - Separate blocking/important findings from minor/non-blocking suggestions. State explicitly when there are no blockers; don't bury that conclusion under test details.
 - For each finding: priority, practical impact, exact location, and concise suggested action. Distinguish demonstrated bugs from hypotheses or optional hardening.
-- End with brief validation results and material limitations. Missing end-to-end tests alone need not imply a blocking recommendation.
+- End with at most one line on material limitations, for example what could not be verified. Missing end-to-end tests alone need not imply a blocking recommendation. Give validation details only when asked.
+- In chat answers, write every PR number as a markdown link, including the repo name when it is not the current repository, e.g. [owner/other-repo#123](https://github.com/owner/other-repo/pull/123).
+- Always write every review comment/thread/reply ID as a clickable link to its discussion (e.g. [4790991924](https://github.com/owner/repo/pull/123#discussion_r4790991924)), never a bare number. Inline review comments use `#discussion_r<id>`; PR-level comments use `#issuecomment-<id>`.
+- By default, report only findings: priority, location, one-line action. Drop verification narration, CI recaps, mutant/test lists and housekeeping unless I ask for them. I do not need to ask for this format each time.
+- Default multi-PR layout: verdict table (linked PR, head SHA, verdict), then per-PR bullets with P2/P3 findings only.
 - For multiple PRs, start with a compact per-PR verdict table.
+- Repeat each PR's verdict (APPROVE, REQUEST CHANGES or NEEDS VALIDATION, plus the one-line reason) as the first line of that PR's own section, so each section reads on its own. Keep the top verdict table as well; the repeat adds to it and does not replace it.
+- Group every finding under the PR it belongs to, even when it comes from an interaction between PRs (for example, a merge conflict). Put it under the PR that should change, and cross-link the other PR. Use one line per finding: priority, `file:line`, action.
+- Report a CI failure only after checking it against the master baseline. Say whether the PR's diff causes it. A failure that also occurs on master, or in files the PR doesn't touch, is one short line under that PR, not a finding.
+- A blocking CI state (red or pending checks, an unmerged dependency PR, an infra or agent-pool failure) is not a finding and gets no review comment. Note it in one line under the PR, and base the verdict on the code. Do not downgrade a verdict only because CI is blocking.
+- List actions the runtime denied under a separate "Blocked" heading at the end, with what was denied and what was done instead. Do not retry a denied action.
 - For vulnerability-fix reviews, separately state whether the reported vulnerability is closed, whether the PR introduces compatibility/policy regressions, and whether deployment is verified.
 - Verify documented/by-design behavior before treating it as a vulnerability; passing security-focused tests does not prove a behavior-changing fix is compatible.
 
